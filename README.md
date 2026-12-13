@@ -53,3 +53,4 @@ ai-clinic-agent/
 ├── pyproject.toml
 ├── pytest.ini
 └── requirements.txt
+# clinic-agent
