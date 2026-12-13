@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, time
+from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
@@ -138,8 +138,8 @@ class DoctorSchedule(TimestampMixin, Base):
         index=True,
     )
     weekday: Mapped[int] = mapped_column(Integer, nullable=False)
-    start_time: Mapped[time] = mapped_column(Time, nullable=False)
-    end_time: Mapped[time] = mapped_column(Time, nullable=False)
+    start_time: Mapped[Any] = mapped_column(Time, nullable=False)
+    end_time: Mapped[Any] = mapped_column(Time, nullable=False)
     slot_duration_minutes: Mapped[int] = mapped_column(
         Integer, nullable=False, default=30
     )
@@ -202,11 +202,7 @@ class Appointment(TimestampMixin, Base):
 class Conversation(TimestampMixin, Base):
     __tablename__ = "conversations"
     __table_args__ = (
-        Index(
-            "ix_conversations_channel_external_user",
-            "channel",
-            "external_user_id",
-        ),
+        Index("ix_conversations_channel_external_user", "channel", "external_user_id"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -240,11 +236,7 @@ class Message(TimestampMixin, Base):
             "role IN ('system', 'user', 'assistant', 'tool')",
             name="valid_role",
         ),
-        Index(
-            "ix_messages_conversation_created_at",
-            "conversation_id",
-            "created_at",
-        ),
+        Index("ix_messages_conversation_created_at", "conversation_id", "created_at"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(

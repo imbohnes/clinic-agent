@@ -21,3 +21,30 @@ htmlcov/
 dist/
 build/
 *.egg-info/
+# Environment files
+.env.*
+!.env.example
+
+# Python cache and test artifacts
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+ENV/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# OS
+.DS_Store
